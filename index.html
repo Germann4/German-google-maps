@@ -5,15 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Posiciona tu Negocio en Google Maps</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --azul: #102747;
+  --azul: #0b1f3a;
+  --azul-oscuro: #06122a;
   --azul-claro: #1674e8;
+  --celeste: #4fb3ff;
   --amarillo: #ffc928;
+  --naranja: #ff8a00;
   --verde: #20bf58;
   --blanco: #ffffff;
-  --gris: #f4f6f9;
+  --gris: #f4f6fb;
   --texto: #172235;
+  --suave: #667085;
+  --sombra: 0 20px 50px rgba(11,31,58,.12);
 }
 
 * {
@@ -27,10 +36,11 @@ html {
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
   background: var(--gris);
   color: var(--texto);
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
 a {
@@ -47,11 +57,14 @@ a {
 /* HEADER */
 
 header {
-  background: white;
+  background: rgba(255,255,255,.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  box-shadow: 0 2px 20px rgba(11,31,58,.08);
+  border-bottom: 1px solid rgba(255,255,255,.6);
 }
 
 .nav {
@@ -66,18 +79,27 @@ header {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 18px;
+  color: var(--azul);
 }
 
 .logo span {
   display: block;
   font-size: 13px;
-  font-weight: normal;
+  font-weight: 500;
+  color: var(--azul-claro);
 }
 
 .logo-pin {
   font-size: 35px;
+  filter: drop-shadow(0 6px 8px rgba(229,57,53,.35));
+  animation: rebote 2.8s ease-in-out infinite;
+}
+
+@keyframes rebote {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 .menu {
@@ -88,6 +110,23 @@ header {
 
 .menu a {
   font-weight: 600;
+  position: relative;
+}
+
+.menu a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--azul-claro), var(--celeste));
+  transition: width .25s;
+}
+
+.menu a:not(.btn):hover::after {
+  width: 100%;
 }
 
 .menu a:hover {
@@ -95,71 +134,243 @@ header {
 }
 
 .btn {
-  padding: 13px 22px;
+  padding: 13px 24px;
   border-radius: 30px;
   display: inline-block;
-  font-weight: bold;
+  font-weight: 700;
   text-align: center;
-  transition: .2s;
+  transition: transform .2s, box-shadow .2s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* brillo que cruza el botón */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: skewX(-20deg);
+  transition: left .6s;
+}
+
+.btn:hover::before {
+  left: 125%;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .btn-azul {
-  background: var(--azul-claro);
+  background: linear-gradient(135deg, var(--azul-claro), #3b8dff);
   color: white;
+  box-shadow: 0 8px 20px rgba(22,116,232,.35);
+}
+
+.btn-azul:hover {
+  box-shadow: 0 12px 28px rgba(22,116,232,.5);
 }
 
 .btn-amarillo {
-  background: var(--amarillo);
+  background: linear-gradient(135deg, var(--amarillo), var(--naranja));
   color: #111;
+  box-shadow: 0 10px 30px rgba(255,170,0,.45);
+  font-size: 17px;
+  padding: 16px 32px;
+}
+
+.btn-amarillo:hover {
+  box-shadow: 0 14px 40px rgba(255,170,0,.65);
 }
 
 .btn-verde {
-  background: var(--verde);
+  background: linear-gradient(135deg, #25d366, #128c4a);
   color: white;
+  box-shadow: 0 10px 30px rgba(32,191,88,.45);
+  font-size: 17px;
+  padding: 16px 32px;
+  white-space: nowrap;
+}
+
+.btn-verde:hover {
+  box-shadow: 0 14px 40px rgba(32,191,88,.65);
 }
 
 /* HERO */
 
 .hero {
+  position: relative;
   background:
-    linear-gradient(90deg, rgba(8,25,48,.95), rgba(8,25,48,.72)),
+    linear-gradient(110deg, rgba(6,18,42,.97) 0%, rgba(8,25,48,.88) 45%, rgba(8,25,48,.55) 100%),
     url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=80");
-
   background-position: center;
   background-size: cover;
   color: white;
+  overflow: hidden;
+  isolation: isolate;
 }
 
+/* manchas de luz de colores */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .55;
+  z-index: -1;
+  animation: flotar 12s ease-in-out infinite;
+}
+
+.hero::before {
+  width: 420px;
+  height: 420px;
+  background: var(--azul-claro);
+  top: -120px;
+  right: 10%;
+}
+
+.hero::after {
+  width: 340px;
+  height: 340px;
+  background: var(--amarillo);
+  bottom: -160px;
+  right: -60px;
+  opacity: .35;
+  animation-delay: -6s;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, 30px) scale(1.12); }
+}
+
+/* cuadrícula sutil tipo mapa */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent, #000 60%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
+}
+
+/* pines de mapa decorativos */
+.pin-deco {
+  position: absolute;
+  z-index: -1;
+  font-size: 42px;
+  opacity: .9;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.45));
+  animation: rebote 3.2s ease-in-out infinite;
+}
+
+.pin-deco::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,201,40,.8);
+  transform: scaleY(.35);
+  animation: onda 2.4s ease-out infinite;
+}
+
+@keyframes onda {
+  0% { opacity: .9; transform: scale(.4) scaleY(.35); }
+  100% { opacity: 0; transform: scale(2.4) scaleY(.35); }
+}
+
+.pin-1 { top: 22%; right: 16%; }
+.pin-2 { top: 58%; right: 30%; font-size: 30px; animation-delay: -1s; }
+.pin-3 { top: 38%; right: 6%; font-size: 26px; animation-delay: -2s; }
+
 .hero-content {
-  padding: 80px 0;
+  padding: 110px 0 120px;
   max-width: 850px;
 }
 
 .hero h1 {
-  font-size: clamp(36px, 6vw, 68px);
-  line-height: 1.08;
-  margin-bottom: 22px;
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.06;
+  margin-bottom: 24px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-shadow: 0 6px 30px rgba(0,0,0,.35);
 }
 
 .hero h1 span {
-  color: var(--amarillo);
+  background: linear-gradient(90deg, var(--amarillo), var(--naranja), var(--amarillo));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brillo-texto 4s linear infinite;
+}
+
+@keyframes brillo-texto {
+  to { background-position: 200% center; }
 }
 
 .hero p {
   font-size: clamp(17px, 2vw, 23px);
-  margin-bottom: 30px;
-  color: #e3eaf5;
+  margin-bottom: 36px;
+  color: #d7e3f5;
+  max-width: 640px;
+}
+
+/* entrada animada del hero */
+.hero h1,
+.hero p,
+.hero .btn {
+  animation-name: aparecer;
+  animation-duration: .9s;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(.2,.7,.2,1);
+}
+
+.hero h1 { animation-name: aparecer, none; }
+.hero h1 span { animation: brillo-texto 4s linear infinite; }
+.hero p { animation-delay: .15s; }
+.hero .btn { animation-delay: .3s; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* onda inferior del hero */
+.hero-onda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  line-height: 0;
+  z-index: 0;
+}
+
+.hero-onda svg {
+  width: 100%;
+  height: 70px;
+  display: block;
 }
 
 /* RESEÑAS */
 
 .reseñas {
-  padding: 65px 0;
+  padding: 70px 0 80px;
   background: white;
+  position: relative;
 }
 
 .titulo {
@@ -168,32 +379,64 @@ header {
 }
 
 .titulo h2 {
-  font-size: clamp(26px, 4vw, 40px);
+  font-size: clamp(28px, 4vw, 44px);
   color: var(--azul);
+  font-weight: 800;
+  letter-spacing: -.5px;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 14px;
+}
+
+.titulo h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 70px;
+  height: 5px;
+  margin-left: -35px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--azul-claro), var(--amarillo));
 }
 
 .titulo p {
-  color: #667085;
+  color: var(--suave);
   font-size: 17px;
+  margin-top: 10px;
 }
 
 .resumen {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
-  margin: 25px 0 35px;
+  margin: 28px auto 45px;
+  padding: 14px 28px;
+  width: fit-content;
+  max-width: 100%;
+  background: linear-gradient(135deg, #fff8e1, #fff);
+  border: 1px solid #ffe7a3;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(245,184,0,.18);
 }
 
 .estrellas {
   color: #f5b800;
-  font-size: 25px;
+  font-size: 26px;
   letter-spacing: 3px;
+  text-shadow: 0 2px 10px rgba(245,184,0,.45);
 }
 
 .resumen strong {
   font-size: 22px;
+  color: var(--azul);
+}
+
+.resumen span:last-child {
+  color: var(--suave);
+  font-weight: 500;
 }
 
 /* TARJETAS */
@@ -201,21 +444,60 @@ header {
 .grid-reseñas {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 22px;
 }
 
 .tarjeta {
   background: white;
-  border: 1px solid #e5e9ef;
-  border-radius: 16px;
-  padding: 22px;
-  box-shadow: 0 5px 18px rgba(0,0,0,.07);
-  transition: .2s;
+  border: 1px solid #e8edf4;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(11,31,58,.06);
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* comilla decorativa */
+.tarjeta::before {
+  content: "\201C";
+  position: absolute;
+  top: -18px;
+  right: 16px;
+  font-size: 110px;
+  font-family: Georgia, serif;
+  line-height: 1;
+  color: rgba(22,116,232,.08);
+  pointer-events: none;
+  transition: color .3s;
+}
+
+/* barra de color arriba al pasar el mouse */
+.tarjeta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--azul-claro), var(--celeste), var(--amarillo));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s;
 }
 
 .tarjeta:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(0,0,0,.1);
+  transform: translateY(-8px);
+  box-shadow: 0 22px 45px rgba(11,31,58,.14);
+  border-color: transparent;
+}
+
+.tarjeta:hover::after {
+  transform: scaleX(1);
+}
+
+.tarjeta:hover::before {
+  color: rgba(22,116,232,.16);
 }
 
 .cliente {
@@ -223,26 +505,36 @@ header {
   align-items: center;
   gap: 12px;
   margin-bottom: 12px;
+  position: relative;
 }
 
 .avatar {
-  width: 45px;
-  height: 45px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   background: #2467d1;
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 18px;
   flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(11,31,58,.18);
+  border: 3px solid white;
+  outline: 2px solid #e8edf4;
 }
 
-/* NUEVO: avatar con foto en lugar de iniciales */
+/* avatar con foto en lugar de iniciales: aro de colores tipo historia */
 .avatar-foto {
   overflow: hidden;
   padding: 0;
+  outline: none;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4.5px #f5b800,
+    0 6px 16px rgba(11,31,58,.25);
+  background: #fff !important;
 }
 
 .avatar-foto img {
@@ -250,10 +542,16 @@ header {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform .4s;
+}
+
+.tarjeta:hover .avatar-foto img {
+  transform: scale(1.12);
 }
 
 .nombre {
-  font-weight: bold;
+  font-weight: 700;
+  color: var(--azul);
 }
 
 .fecha {
@@ -265,41 +563,104 @@ header {
   color: #f5b800;
   font-size: 20px;
   margin-bottom: 8px;
+  letter-spacing: 2px;
 }
 
 .comentario {
   font-size: 15px;
+  color: #3a4659;
+  position: relative;
 }
 
 /* COMO FUNCIONA */
 
 .como {
-  padding: 65px 0;
+  padding: 80px 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(22,116,232,.08), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(255,201,40,.12), transparent 40%),
+    var(--gris);
 }
 
 .pasos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 35px;
+  gap: 26px;
+  margin-top: 45px;
+  position: relative;
+  counter-reset: paso;
+}
+
+/* línea punteada que une los pasos */
+.pasos::before {
+  content: "";
+  position: absolute;
+  top: 62px;
+  left: 16%;
+  right: 16%;
+  border-top: 3px dashed rgba(22,116,232,.25);
+  z-index: 0;
 }
 
 .paso {
   background: white;
-  padding: 28px;
-  border-radius: 18px;
+  padding: 34px 28px;
+  border-radius: 24px;
   text-align: center;
-  box-shadow: 0 5px 18px rgba(0,0,0,.06);
+  box-shadow: var(--sombra);
+  position: relative;
+  z-index: 1;
+  counter-increment: paso;
+  transition: transform .3s, box-shadow .3s;
+  border: 1px solid rgba(255,255,255,.8);
+}
+
+.paso:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 60px rgba(11,31,58,.18);
+}
+
+/* número del paso */
+.paso::before {
+  content: counter(paso);
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  margin-left: -17px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--amarillo), var(--naranja));
+  color: #111;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(255,138,0,.4);
 }
 
 .icono {
   font-size: 38px;
-  margin-bottom: 10px;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 16px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e6f1ff, #f3f8ff);
+  box-shadow: inset 0 0 0 1px rgba(22,116,232,.12);
+  transition: transform .4s;
+}
+
+.paso:hover .icono {
+  transform: rotate(-8deg) scale(1.08);
 }
 
 .paso h3 {
   color: var(--azul);
   margin-bottom: 10px;
+  font-weight: 700;
 }
 
 .paso p {
@@ -309,20 +670,39 @@ header {
 /* CTA */
 
 .cta {
-  background: var(--azul);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(79,179,255,.35), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(255,201,40,.22), transparent 40%),
+    linear-gradient(135deg, var(--azul-oscuro), var(--azul) 60%, #123a6b);
   color: white;
-  border-radius: 22px;
-  padding: 35px;
+  border-radius: 28px;
+  padding: 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  margin: 20px auto 50px;
+  gap: 24px;
+  margin: 30px auto 60px;
+  box-shadow: 0 30px 70px rgba(11,31,58,.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta::after {
+  content: "📍";
+  position: absolute;
+  right: 22%;
+  top: -30px;
+  font-size: 160px;
+  opacity: .07;
+  transform: rotate(15deg);
+  pointer-events: none;
 }
 
 .cta h2 {
-  font-size: 28px;
-  margin-bottom: 5px;
+  font-size: 30px;
+  margin-bottom: 6px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .cta p {
@@ -333,8 +713,10 @@ header {
 
 footer {
   text-align: center;
-  padding: 30px 15px;
+  padding: 34px 15px;
   color: #687386;
+  font-weight: 500;
+  border-top: 1px solid #e3e8f0;
 }
 
 /* WHATSAPP FLOTANTE */
@@ -343,17 +725,50 @@ footer {
   position: fixed;
   right: 18px;
   bottom: 18px;
-  background: #20bf58;
+  background: linear-gradient(135deg, #25d366, #128c4a);
   color: white;
-  width: 60px;
-  height: 60px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 28px;
-  box-shadow: 0 5px 20px rgba(0,0,0,.25);
+  box-shadow: 0 8px 25px rgba(18,140,74,.45);
   z-index: 999;
+  transition: transform .2s;
+}
+
+.whatsapp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25d366;
+  z-index: -1;
+  animation: latido 2s ease-out infinite;
+}
+
+.whatsapp:hover {
+  transform: scale(1.1);
+}
+
+@keyframes latido {
+  0% { transform: scale(1); opacity: .6; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* APARICIÓN AL HACER SCROLL */
+
+.js .revelar {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.js .revelar.visible {
+  opacity: 1;
+  transform: none;
 }
 
 /* RESPONSIVE */
@@ -365,10 +780,20 @@ footer {
 
   .pasos {
     grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .pasos::before {
+    display: none;
   }
 
   .hero-content {
-    padding: 60px 0;
+    padding: 80px 0 100px;
+  }
+
+  .pin-2,
+  .pin-3 {
+    display: none;
   }
 }
 
@@ -394,11 +819,18 @@ footer {
   }
 
   .hero-content {
-    padding: 50px 0;
+    padding: 60px 0 90px;
   }
 
   .hero h1 {
     font-size: 38px;
+  }
+
+  .pin-1 {
+    top: auto;
+    bottom: 70px;
+    right: 8%;
+    font-size: 32px;
   }
 
   .grid-reseñas {
@@ -412,19 +844,34 @@ footer {
   .cta {
     flex-direction: column;
     text-align: center;
-    padding: 25px;
+    padding: 32px 24px;
   }
 
   .cta h2 {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .reseñas,
   .como {
-    padding: 45px 0;
+    padding: 50px 0;
+  }
+}
+
+/* menos movimiento para quien lo prefiera */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .revelar {
+    opacity: 1;
+    transform: none;
   }
 }
 </style>
+
+<script>document.documentElement.classList.add("js");</script>
 </head>
 
 <body>
@@ -457,6 +904,12 @@ footer {
 
 <!-- PORTADA -->
 <section class="hero" id="inicio">
+
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="pin-deco pin-1" aria-hidden="true">📍</div>
+  <div class="pin-deco pin-2" aria-hidden="true">📍</div>
+  <div class="pin-deco pin-3" aria-hidden="true">📍</div>
+
   <div class="container">
     <div class="hero-content">
 
@@ -477,6 +930,13 @@ footer {
 
     </div>
   </div>
+
+  <div class="hero-onda" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70 Z" fill="#ffffff"></path>
+    </svg>
+  </div>
+
 </section>
 
 <!-- RESEÑAS -->
@@ -484,12 +944,12 @@ footer {
 
   <div class="container">
 
-    <div class="titulo">
+    <div class="titulo revelar">
       <h2>Lo que dicen mis clientes</h2>
       <p>Experiencias de personas que confiaron en mi servicio</p>
     </div>
 
-    <div class="resumen">
+    <div class="resumen revelar">
       <span class="estrellas">★★★★★</span>
       <strong>5.0 de 5</strong>
       <span>Más de 25 reseñas</span>
@@ -511,14 +971,14 @@ footer {
 
   <div class="container">
 
-    <div class="titulo">
+    <div class="titulo revelar">
       <h2>¿Cómo funciona?</h2>
       <p>Un proceso sencillo para mejorar la presencia de tu negocio</p>
     </div>
 
     <div class="pasos">
 
-      <div class="paso">
+      <div class="paso revelar">
         <div class="icono">🔎</div>
         <h3>Analizamos tu perfil</h3>
         <p>
@@ -527,7 +987,7 @@ footer {
         </p>
       </div>
 
-      <div class="paso">
+      <div class="paso revelar">
         <div class="icono">🛠️</div>
         <h3>Lo optimizamos</h3>
         <p>
@@ -536,7 +996,7 @@ footer {
         </p>
       </div>
 
-      <div class="paso">
+      <div class="paso revelar">
         <div class="icono">📈</div>
         <h3>Medimos avances</h3>
         <p>
@@ -555,7 +1015,7 @@ footer {
 <section>
   <div class="container">
 
-    <div class="cta">
+    <div class="cta revelar">
 
       <div>
         <h2>¿Querés llevar tu negocio al siguiente nivel?</h2>
@@ -627,12 +1087,12 @@ const reseñas = [
 /* GENERADOR AUTOMÁTICO DE TARJETAS */
 
 const colores = [
-  "#2563eb",
-  "#16834b",
-  "#7042a6",
-  "#d97706",
-  "#0f766e",
-  "#db4775"
+  "linear-gradient(135deg,#2563eb,#4fb3ff)",
+  "linear-gradient(135deg,#16834b,#34d399)",
+  "linear-gradient(135deg,#7042a6,#b77cf2)",
+  "linear-gradient(135deg,#d97706,#fbbf24)",
+  "linear-gradient(135deg,#0f766e,#2dd4bf)",
+  "linear-gradient(135deg,#db4775,#fb7aa5)"
 ];
 
 const contenedor = document.getElementById("lista-reseñas");
@@ -648,7 +1108,8 @@ reseñas.forEach((reseña, indice) => {
     .replace(".","");
 
   const tarjeta = document.createElement("div");
-  tarjeta.className = "tarjeta";
+  tarjeta.className = "tarjeta revelar";
+  tarjeta.style.transitionDelay = (indice % 3) * 0.08 + "s";
 
   tarjeta.innerHTML = `
     <div class="cliente">
@@ -673,6 +1134,26 @@ reseñas.forEach((reseña, indice) => {
   contenedor.appendChild(tarjeta);
 
 });
+
+
+/* APARICIÓN AL HACER SCROLL */
+
+const elementos = document.querySelectorAll(".revelar");
+
+if ("IntersectionObserver" in window) {
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add("visible");
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+  elementos.forEach((el) => observador.observe(el));
+} else {
+  elementos.forEach((el) => el.classList.add("visible"));
+}
 
 </script>
 
