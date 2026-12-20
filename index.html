@@ -239,6 +239,19 @@ header {
   flex-shrink: 0;
 }
 
+/* NUEVO: avatar con foto en lugar de iniciales */
+.avatar-foto {
+  overflow: hidden;
+  padding: 0;
+}
+
+.avatar-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .nombre {
   font-weight: bold;
 }
@@ -577,30 +590,32 @@ footer {
 
 /* ==================================
    EDITÁ TUS RESEÑAS ACÁ
+   Formato: [nombre, comentario, fecha, foto opcional (URL)]
+   Si no ponés foto, se muestran las iniciales.
    ================================== */
 const reseñas = [
 
-["Martín González","Excelente trabajo. Mi negocio ahora tiene una presencia más clara y profesional en Google.","Hace 1 año"],
+["Martín González","Excelente trabajo. Mi negocio ahora tiene una presencia más clara y profesional en Google.","Hace 1 año","https://images.unsplash.com/photo-1496062031456-07b8f162a322?w=120&h=120&fit=crop"],
 ["Luciano Fernández","Muy atento y profesional. Me explicó todo de manera sencilla y clara.","Hace 1 año y 9 meses"],
 ["Santiago Rodríguez","Estoy muy conforme con el servicio y la atención recibida. Lo recomiendo.","Hace 1 año y 6 meses"],
 ["Facundo Martínez","Me ayudó a mejorar la información de mi negocio y a tener el perfil más completo.","Hace 4 meses"],
 ["Nicolás López","Buena comunicación, cumplió con lo acordado y respondió todas mis dudas.","Hace 3 semanas"],
-["Jorge Ramírez","Un servicio serio y responsable. Se nota el cuidado en los detalles.","Hace 3 meses"],
+["Jorge Ramírez","Un servicio serio y responsable. Se nota el cuidado en los detalles.","Hace 3 meses","https://images.unsplash.com/photo-1598439210625-5067c578f3f6?w=120&h=120&fit=crop"],
 ["Ana Fernández","La presentación de mi negocio quedó mucho mejor. Muy recomendable.","Hace 5 meses"],
 ["Miguel Domínguez","Me orientó con ideas claras para mejorar mi perfil de Google.","Hace 8 meses"],
 ["Sofía Herrera","Excelente trato y explicación de cada paso del trabajo.","Hace 2 semanas"],
 ["Diego Castro","Muy buena atención. Me ayudó a entender cómo mostrar mejor mi negocio.","Hace 1 año y 4 meses"],
-["Paula Benítez","Trabajo prolijo y profesional. Estoy contenta con el resultado.","Hace 1 año y 5 meses"],
+["Paula Benítez","Trabajo prolijo y profesional. Estoy contenta con el resultado.","Hace 1 año y 5 meses","https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=120&h=120&fit=crop"],
 ["Fernando Acosta","Respondió rápido y fue muy claro desde el primer contacto.","Hace 2 años y 1 mes"],
 ["Camila Torres","Me gustó la atención personalizada y las recomendaciones.","Hace 6 años"],
 ["Héctor Pereyra","Servicio confiable y muy buena predisposición.","Hace 7 meses"],
 ["Natalia Romero","Todo explicado con claridad y sin vueltas. Muy recomendable.","Hace 3 semanas"],
-["Andrés Molina","Me ayudó a ordenar y mejorar los datos de mi ficha.","Hace 1 mes"],
+["Andrés Molina","Me ayudó a ordenar y mejorar los datos de mi ficha.","Hace 1 mes","https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=120&h=120&fit=crop"],
 ["Florencia Silva","Muy buena experiencia, profesional y amable.","Hace 2 semanas"],
 ["Pablo Suárez","Cumplió con lo pactado y mantuvo buena comunicación.","Hace 10 meses"],
 ["Rocío Medina","Me asesoró con paciencia y respondió todas mis consultas.","Hace 1 año y 9 meses"],
 ["Martín Cabrera","Una atención excelente y un trabajo muy cuidado.","Hace 2 meses"],
-["Carolina Díaz","Recomiendo el servicio por la seriedad y el trato.","Hace 11 meses"],
+["Carolina Díaz","Recomiendo el servicio por la seriedad y el trato.","Hace 11 meses","https://images.unsplash.com/photo-1529074963764-98f45c47344b?w=120&h=120&fit=crop"],
 ["Gustavo Morales","Muy buena predisposición para ayudar a mejorar mi negocio.","Hace 11 meses"],
 ["Elena Navarro","Quedé conforme con el trabajo y con la explicación.","Hace 1 año y 1 mes"],
 ["Bruno Ríos","Profesional, atento y fácil de contactar.","Hace 2 años y 2 meses"],
@@ -625,6 +640,7 @@ const contenedor = document.getElementById("lista-reseñas");
 reseñas.forEach((reseña, indice) => {
 
   const nombre = reseña[0];
+  const icono = reseña[3];
   const iniciales = nombre
     .split(" ")
     .map(p => p[0])
@@ -637,9 +653,9 @@ reseñas.forEach((reseña, indice) => {
   tarjeta.innerHTML = `
     <div class="cliente">
 
-      <div class="avatar"
+      <div class="avatar${icono ? " avatar-foto" : ""}"
         style="background:${colores[indice % colores.length]}">
-        ${iniciales}
+        ${icono ? `<img src="${icono}" alt="">` : iniciales}
       </div>
 
       <div>
